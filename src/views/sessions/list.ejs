@@ -1,0 +1,22 @@
+<h2>Available Sessions</h2>
+<% if (sessions.length === 0) { %>
+  <p>No sessions available at the moment.</p>
+<% } else { %>
+  <ul>
+    <% sessions.forEach(session => { %>
+      <li>
+        <strong><%= session.sport_name %></strong><br>
+        <%= session.team_a_name %> vs <%= session.team_b_name %><br>
+        Date: <%= new Date(session.date_time).toLocaleString() %><br>
+        Venue: <%= session.venue %><br>
+        Extra players needed: <%= session.extra_players_needed %><br>
+        Created by: <%= session.creator_name %>
+        <% if (currentUser) { %>
+          <form method="post" action="/sessions/<%= session.id %>/join" style="display:inline">
+            <button type="submit">Join</button>
+          </form>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

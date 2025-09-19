@@ -1,0 +1,20 @@
+<h2>Sessions I've Joined</h2>
+<% if (sessions.length === 0) { %>
+  <p>You haven't joined any sessions yet.</p>
+<% } else { %>
+  <ul>
+    <% sessions.forEach(session => { %>
+      <li>
+        <strong><%= session.sport_name %></strong><br>
+        <%= session.team_a_name %> vs <%= session.team_b_name %><br>
+        Date: <%= new Date(session.date_time).toLocaleString() %><br>
+        Venue: <%= session.venue %><br>
+        Your team: <%= session.user_team %><br>
+        Created by: <%= session.creator_name %>
+        <form method="post" action="/sessions/<%= session.id %>/leave" style="display:inline">
+          <button type="submit">Leave</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

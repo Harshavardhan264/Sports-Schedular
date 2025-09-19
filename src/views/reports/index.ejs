@@ -1,0 +1,65 @@
+<h2>Admin Reports</h2>
+
+<form method="get" action="/admin/reports">
+  <label>Start Date <input type="date" name="startDate" value="<%= startDate %>" /></label>
+  <label>End Date <input type="date" name="endDate" value="<%= endDate %>" /></label>
+  <button type="submit">Generate Report</button>
+</form>
+
+<% if (typeof error !== 'undefined') { %>
+  <p style="color:#c00"><%= error %></p>
+<% } else { %>
+
+<h3>Session Counts</h3>
+<table border="1">
+  <tr>
+    <th>Total Sessions</th>
+    <th>Scheduled</th>
+    <th>Completed</th>
+    <th>Cancelled</th>
+  </tr>
+  <tr>
+    <td><%= sessionCounts.total_sessions %></td>
+    <td><%= sessionCounts.scheduled_sessions %></td>
+    <td><%= sessionCounts.completed_sessions %></td>
+    <td><%= sessionCounts.cancelled_sessions %></td>
+  </tr>
+</table>
+
+<h3>Popular Sports</h3>
+<% if (popularSports.length === 0) { %>
+  <p>No sessions found in this period.</p>
+<% } else { %>
+  <table border="1">
+    <tr>
+      <th>Sport</th>
+      <th>Session Count</th>
+    </tr>
+    <% popularSports.forEach(sport => { %>
+      <tr>
+        <td><%= sport.sport_name %></td>
+        <td><%= sport.session_count %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<h3>Daily Trends</h3>
+<% if (trends.length === 0) { %>
+  <p>No session data available for this period.</p>
+<% } else { %>
+  <table border="1">
+    <tr>
+      <th>Date</th>
+      <th>Sessions</th>
+    </tr>
+    <% trends.forEach(trend => { %>
+      <tr>
+        <td><%= new Date(trend.session_date).toLocaleDateString() %></td>
+        <td><%= trend.daily_sessions %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<% } %>

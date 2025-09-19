@@ -1,0 +1,17 @@
+<h2>Cancel Session</h2>
+<p>Are you sure you want to cancel this session?</p>
+<div>
+  <strong><%= session.sport_name %></strong><br>
+  <%= session.team_a_name %> vs <%= session.team_b_name %><br>
+  Date: <%= new Date(session.date_time).toLocaleString() %><br>
+  Venue: <%= session.venue %>
+</div>
+
+<form method="post" action="/sessions/<%= session.id %>/cancel">
+  <label>
+    Reason for cancellation
+    <textarea name="reason" required placeholder="Please provide a reason for cancelling this session"></textarea>
+  </label>
+  <button type="submit">Cancel Session</button>
+  <a href="/sessions/my">Back to My Sessions</a>
+</form>

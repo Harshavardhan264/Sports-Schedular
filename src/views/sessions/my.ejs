@@ -1,0 +1,25 @@
+<h2>My Sessions</h2>
+<a href="/sessions/new">Create New Session</a>
+<% if (sessions.length === 0) { %>
+  <p>You haven't created any sessions yet.</p>
+<% } else { %>
+  <ul>
+    <% sessions.forEach(session => { %>
+      <li>
+        <strong><%= session.sport_name %></strong><br>
+        <%= session.team_a_name %> vs <%= session.team_b_name %><br>
+        Date: <%= new Date(session.date_time).toLocaleString() %><br>
+        Venue: <%= session.venue %><br>
+        Status: <span style="color: <%= session.status === 'cancelled' ? '#c00' : session.status === 'completed' ? '#0c0' : '#00c' %>">
+          <%= session.status %>
+        </span>
+        <% if (session.status === 'cancelled' && session.cancel_reason) { %>
+          <br>Reason: <%= session.cancel_reason %>
+        <% } %>
+        <% if (session.status === 'scheduled') { %>
+          <a href="/sessions/<%= session.id %>/cancel">Cancel</a>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

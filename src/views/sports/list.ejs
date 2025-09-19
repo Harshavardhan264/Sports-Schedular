@@ -1,0 +1,12 @@
+<h2>Sports</h2>
+<a href="/admin/sports/new">New Sport</a>
+<ul>
+  <% sports.forEach(s => { %>
+    <li>
+      <%= s.name %>
+      <a href="/admin/sports/<%= s.id %>/edit">Edit</a>
+    </li>
+  <% }) %>
+</ul>
+
+

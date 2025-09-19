@@ -1,0 +1,89 @@
+<div class="create-session-container">
+  <div class="create-session-wrapper">
+    <div class="session-header">
+      <h2 class="session-title">🏆 Create New Session</h2>
+      <p class="session-subtitle">Set up your sports session and invite players to join</p>
+    </div>
+    
+    <% if (typeof error !== 'undefined') { %>
+      <div class="error-message">
+        <span class="error-icon">⚠️</span>
+        <%= error %>
+      </div>
+    <% } %>
+    
+    <form method="post" action="/sessions" class="session-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sportId">
+            <span class="label-icon">⚽</span>
+            Choose Sport
+          </label>
+          <select name="sportId" id="sportId" required>
+            <option value="">Select a sport</option>
+            <% sports.forEach(sport => { %>
+              <option value="<%= sport.id %>"><%= sport.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="venue">
+            <span class="label-icon">📍</span>
+            Venue
+          </label>
+          <input type="text" id="venue" name="venue" required placeholder="e.g. Central Park Field 1" />
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="teamAName">
+            <span class="label-icon">🔵</span>
+            Team A Name
+          </label>
+          <input type="text" id="teamAName" name="teamAName" required placeholder="e.g. Blue Eagles" />
+        </div>
+        
+        <div class="form-group">
+          <label for="teamBName">
+            <span class="label-icon">🔴</span>
+            Team B Name
+          </label>
+          <input type="text" id="teamBName" name="teamBName" required placeholder="e.g. Red Lions" />
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dateTime">
+            <span class="label-icon">📅</span>
+            Date & Time
+          </label>
+          <input type="datetime-local" id="dateTime" name="dateTime" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="extraPlayersNeeded">
+            <span class="label-icon">👥</span>
+            Extra Players Needed
+          </label>
+          <input type="number" id="extraPlayersNeeded" name="extraPlayersNeeded" min="0" value="0" placeholder="0" />
+          <small class="field-hint">How many more players do you need?</small>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-primary session-btn">
+        <span class="btn-icon">🚀</span>
+        Create Session
+      </button>
+      
+      <div class="form-footer">
+        <p>
+          <span class="info-icon">💡</span>
+          Once created, other players can join your session
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

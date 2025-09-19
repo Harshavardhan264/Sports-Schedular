@@ -1,0 +1,125 @@
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title">⚽ Sports Scheduler</h1>
+      <p class="hero-subtitle">Connect with players, create sessions, and never miss a game!</p>
+      <p class="hero-description">
+        Join our community of sports enthusiasts. Schedule matches, find teammates, 
+        and keep track of all your sporting activities in one place.
+      </p>
+    </div>
+    <div class="hero-image">
+      <div class="sports-icons">
+        <span class="sport-icon">⚽</span>
+        <span class="sport-icon">🏀</span>
+        <span class="sport-icon">🎾</span>
+        <span class="sport-icon">🏸</span>
+        <span class="sport-icon">🏓</span>
+        <span class="sport-icon">🏐</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% if (!currentUser) { %>
+  <!-- Call to Action Section -->
+  <div class="cta-section">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready to Get Started?</h2>
+      <p class="cta-description">Join thousands of players already using Sports Scheduler</p>
+      <div class="cta-buttons">
+        <a href="/signup" class="btn btn-primary">🚀 Sign Up Now</a>
+        <a href="/signin" class="btn btn-secondary">👋 Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features-section">
+    <h2 class="section-title">Why Choose Sports Scheduler?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Easy Scheduling</h3>
+        <p>Create and manage sports sessions with just a few clicks</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Find Players</h3>
+        <p>Connect with other players and build your sports community</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Track Progress</h3>
+        <p>Keep track of your games and sports activities</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Always Connected</h3>
+        <p>Stay updated with notifications and real-time updates</p>
+      </div>
+    </div>
+  </div>
+<% } else { %>
+  <!-- Dashboard Section -->
+  <div class="dashboard-section">
+    <div class="welcome-card">
+      <h2 class="welcome-title">Welcome back, <%= currentUser.name %>! 👋</h2>
+      <p class="welcome-subtitle">Ready for your next game?</p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="actions-section">
+      <h3 class="section-title">Quick Actions</h3>
+      <div class="actions-grid">
+        <a href="/sessions/new" class="action-card">
+          <div class="action-icon">➕</div>
+          <div class="action-content">
+            <h4>Create Session</h4>
+            <p>Start a new sports session</p>
+          </div>
+        </a>
+        <a href="/sessions" class="action-card">
+          <div class="action-icon">🔍</div>
+          <div class="action-content">
+            <h4>Browse Sessions</h4>
+            <p>Find sessions to join</p>
+          </div>
+        </a>
+        <a href="/sessions/my" class="action-card">
+          <div class="action-icon">📋</div>
+          <div class="action-content">
+            <h4>My Sessions</h4>
+            <p>Sessions you created</p>
+          </div>
+        </a>
+        <a href="/sessions/joined" class="action-card">
+          <div class="action-icon">🎯</div>
+          <div class="action-content">
+            <h4>Joined Sessions</h4>
+            <p>Sessions you're playing in</p>
+          </div>
+        </a>
+        <% if (currentUser.role === 'admin') { %>
+        <a href="/admin/sports" class="action-card admin-card">
+          <div class="action-icon">⚙️</div>
+          <div class="action-content">
+            <h4>Manage Sports</h4>
+            <p>Admin: Configure sports</p>
+          </div>
+        </a>
+        <a href="/admin/reports" class="action-card admin-card">
+          <div class="action-icon">📊</div>
+          <div class="action-content">
+            <h4>View Reports</h4>
+            <p>Admin: System analytics</p>
+          </div>
+        </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+
